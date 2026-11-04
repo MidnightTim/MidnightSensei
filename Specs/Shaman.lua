@@ -82,6 +82,8 @@ Core.RegisterSpec(7, {
     -- Stormstrike (32175) added to rotational — primary builder; was missing from rotationalSpells
     --   altId 17364 also fires UNIT_SPELLCAST_SUCCEEDED; 32176 is Off-Hand proc (not a cast event)
     -- Fire Nova (1260666) confirmed PASSIVE nodeID 109909 — not tracked
+    -- v1.7.10 (bug report, 11/04/2026): Windstrike (115356) added as Stormstrike altId; Lightning Bolt (188196)
+    --   added with altIds={452201} (Tempest); Lightning Bolt + Chain Lightning share orGroup "mwSpender"
     [2] = {
         name = "Enhancement", role = "DPS",
         resourceType = 11, resourceLabel = "MAELSTROM", overcapAt = 140,
@@ -98,11 +100,12 @@ Core.RegisterSpec(7, {
             { id = 187880, label = "Maelstrom Weapon", maxStackTime = 20 },  -- confirmed spell list (was 344179)
         },
         rotationalSpells = {
-            { id = 32175,  label = "Stormstrike",    minFightSeconds = 15, altIds = {17364} },    -- primary builder; 32176 is Off-Hand proc (not cast event)
+            { id = 32175,  label = "Stormstrike",    minFightSeconds = 15, altIds = {17364, 115356} }, -- primary builder; 32176 is Off-Hand proc (not cast event); 115356 = Windstrike (Stormstrike during Ascendance, live-verified 11/04/2026)
             { id = 187874, label = "Crash Lightning", minFightSeconds = 15 },                     -- non-PASSIVE ACTIVE nodeID 80974
             { id = 60103,  label = "Lava Lash",       minFightSeconds = 15 },                     -- non-PASSIVE ACTIVE nodeID 109389
             { id = 470057, label = "Voltaic Blaze",   minFightSeconds = 20, talentGated = true }, -- non-PASSIVE ACTIVE nodeID 80954
-            { id = 188443, label = "Chain Lightning", minFightSeconds = 20, talentGated = true }, -- AoE optional; same ID as Elemental; talentGated given ~7.5% adoption (May 2026)
+            { id = 188196, label = "Lightning Bolt",  minFightSeconds = 20, orGroup = "mwSpender", altIds = {452201} }, -- ST Maelstrom Weapon spender; 452201 = Tempest (Stormbringer morph); both live-verified 11/04/2026
+            { id = 188443, label = "Chain Lightning", minFightSeconds = 20, talentGated = true, orGroup = "mwSpender" }, -- AoE optional; same ID as Elemental; talentGated given ~7.5% adoption (May 2026); orGroup with Lightning Bolt so ST-only or AoE-only fights are not flagged
         },
         priorityNotes = {
             "Maintain Flame Shock on targets for Hot Hand procs and Lava Lash damage (not directly tracked)",

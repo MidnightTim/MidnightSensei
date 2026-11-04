@@ -101,16 +101,20 @@ end
 --------------------------------------------------------------------------------
 -- 3. Proc Usage Score
 --    Penalises holding procs longer than their maxStackTime.
+--    Returns nil when no proc data was collected (v1.7.10) so BuildWeightedScore
+--    drops the component and redistributes its weight. A fixed 75 here capped
+--    specs whose proc aura is unreadable in 12.0 (e.g. Enhancement's Maelstrom
+--    Weapon at 30% weight) at ~92 even with perfect play everywhere else.
 --------------------------------------------------------------------------------
 local function ScoreProcUsage(state)
     local spec = state.spec
     local CL   = state.CL
     local hm   = state.hardMode
-    if not CL or not CL.GetAllProcs then return 75 end
-    if not spec or not spec.procBuffs or #spec.procBuffs == 0 then return 75 end
+    if not CL or not CL.GetAllProcs then return nil end
+    if not spec or not spec.procBuffs or #spec.procBuffs == 0 then return nil end
 
     local procData = CL.GetAllProcs()
-    if not next(procData) then return 75 end
+    if not next(procData) then return nil end
 
     local totalScore = 0
     local count      = 0
@@ -128,7 +132,7 @@ local function ScoreProcUsage(state)
         end
     end
 
-    if count == 0 then return 75 end
+    if count == 0 then return nil end
     return totalScore / count
 end
 

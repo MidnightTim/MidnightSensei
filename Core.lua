@@ -34,7 +34,7 @@ do
         local ok, v = pcall(GetAddOnMetadata, "MidnightSensei", "Version")
         if ok and v and v ~= "" then ver = v end
     end
-    Core.VERSION = ver or "1.7.9"
+    Core.VERSION = ver or "1.7.10"
 end
 Core.DISPLAY_NAME = "Midnight Sensei"   -- always use this in UI strings
 Core.TAGLINE      = "Combat performance coaching for all 13 classes - grade your fights A+ to F."
@@ -322,6 +322,19 @@ Core.CREDITS = {
 }
 
 Core.CHANGELOG = {
+    {
+        version = "1.7.10",
+        tagline = "Enhancement Shaman tracking fixes + fairer Proc Usage scoring",
+        date    = "November 2026",
+        changes = {
+            -- Enhancement Shaman
+            "Enhancement Shaman: Windstrike now counts as Stormstrike during Ascendance (was showing as an untracked spell)",
+            "Enhancement Shaman: Lightning Bolt is now tracked, including Tempest casts (Stormbringer)",
+            "Enhancement Shaman: Lightning Bolt and Chain Lightning are treated as interchangeable Maelstrom Weapon spenders - using either one counts",
+            -- Scoring
+            "Scoring: when no proc data can be detected in a fight, Proc Usage is now left out of the grade instead of counting as a flat 75 - fixes Enhancement Shaman being capped around 92",
+        },
+    },
     {
         version = "1.7.9",
         tagline = "TOC interface bump for patch 12.0.8",
