@@ -125,7 +125,7 @@ Core.RegisterSpec(10, {
         name = "Windwalker", role = "DPS",
         resourceType = 12, resourceLabel = "CHI", overcapAt = 6,
         majorCooldowns = {
-            { id = 123904,  label = "Invoke Xuen",       expectedUses = "burst windows"           },  -- nodeID 101243 non-PASSIVE ACTIVE
+            { id = 123904,  label = "Invoke Xuen",       expectedUses = "burst windows",  talentGated = true },  -- nodeID 101243; Conduit of the Celestials hero talent only (Shado-Pan does not have it); talentGated 12/05/2026 per bug report #174
             { id = 1249625, label = "Zenith",            expectedUses = "on CD"                   },  -- nodeID 101053 non-PASSIVE ACTIVE
             { id = 322109,  label = "Touch of Death",    expectedUses = "on CD"                   },  -- confirmed spell ID; 3 min CD; usable below 15% HP (Improved Touch of Death PASSIVE)
             { id = 1217413, label = "Slicing Winds",     expectedUses = "on CD (talent)", talentGated = true },  -- nodeID 102250 INACTIVE this build
@@ -145,7 +145,7 @@ Core.RegisterSpec(10, {
             "Whirling Dragon Punch on cooldown when talented",
             "Tiger Palm and Blackout Kick as fillers — generate Chi and procs",
             "Zenith on cooldown — major burst window",
-            "Invoke Xuen for additional burst — align with Zenith",
+            "Invoke Xuen (Conduit of the Celestials) for additional burst — align with Zenith",
             "Touch of Death on cooldown — usable below 15% HP; 3 min CD",
             "Slicing Winds on cooldown when talented",
             "Never overcap Chi at 6",

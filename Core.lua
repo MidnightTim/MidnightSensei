@@ -34,7 +34,7 @@ do
         local ok, v = pcall(GetAddOnMetadata, "MidnightSensei", "Version")
         if ok and v and v ~= "" then ver = v end
     end
-    Core.VERSION = ver or "1.7.10"
+    Core.VERSION = ver or "1.7.11"
 end
 Core.DISPLAY_NAME = "Midnight Sensei"   -- always use this in UI strings
 Core.TAGLINE      = "Combat performance coaching for all 13 classes - grade your fights A+ to F."
@@ -322,6 +322,15 @@ Core.CREDITS = {
 }
 
 Core.CHANGELOG = {
+    {
+        version = "1.7.11",
+        tagline = "Windwalker Monk: Invoke Xuen only tracked when talented",
+        date    = "December 2026",
+        changes = {
+            -- Windwalker Monk
+            "Windwalker Monk: Invoke Xuen is only tracked when you have it talented (Conduit of the Celestials) - Shado-Pan and Xuen-less builds are no longer told they never used it",
+        },
+    },
     {
         version = "1.7.10",
         tagline = "Enhancement Shaman tracking fixes + fairer Proc Usage scoring",
